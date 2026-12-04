@@ -44,8 +44,28 @@ These are recommended guidelines for the proper creation and management of a Git
 ---
 
 ## 🧩 Project Overview <a name="project-overview"></a>
-> Provide a short explanation of the project and its purpose.  
-> Include **schematics or diagrams** if useful to illustrate the architecture or logic.
+**VisionTrack** is an end-to-end computer vision pipeline developed for the *Mechatronics Laboratory* course (A.A. 2026/2027) at **Università Politecnica delle Marche**. The system enables autonomous underwater vehicles (AUVs) and remotely operated vehicles (ROVs) to automatically detect, classify, and persistently track marine organisms—with a primary focus on **benthic seabed species**—across underwater imagery and real-time video streams.
+
+### Core Objectives
+* **Underwater Object Detection:** Accurately localize and classify **20 marine species** (including 12 benthic classes such as sea urchins, starfish, holothurians, scallops, crabs, and corals/anemones) under challenging underwater conditions such as color distortion, low contrast, turbidity, and occlusion.
+* **Persistent Multi-Object Tracking (MODT):** Maintain consistent object identities (`track_id`) and visualize movement trajectories across consecutive video frames without relying on computationally heavy neural re-identification (Re-ID) networks.
+* **Edge Deployment Feasibility:** Optimize accuracy, memory footprint, and inference latency for deployment on resource-constrained embedded hardware, using the **NVIDIA Jetson TX2** as the reference edge target.
+
+### System Pipeline Architecture
+The software architecture is organized into five sequential stages:
+
+1. **Input Acquisition:** Ingests single underwater frames or continuous video/image sequences from ROV/AUV cameras.
+2. **Preprocessing & Data Curation:** Performs frame extraction, perceptual-hash (`pHash`) deduplication, sequence-level splitting (preventing data leakage), and domain-specific underwater data augmentation across a unified **23,283-image dataset** (**186,054 bounding boxes**) combining **RUOD-R**, **JODD**, **BrackishMOT**, and **DeepSea MOT**.
+3. **Detection (`YOLOv10s`):** Lightweight NMS-free single-stage detector fine-tuned on underwater imagery to output bounding boxes, species class labels, and confidence scores.
+4. **Tracking (`Deterministic BoT-SORT`):** Tracking-by-detection module combining Kalman filtering, Camera Motion Compensation (`CMC`), two-stage IoU association, and extended occlusion buffering (`with_reid: False`) to assign persistent IDs and log trajectory histories.
+5. **Output & Evaluation:** Renders annotated frames with bounding boxes, persistent IDs, trajectory trails, and real-time FPS/latency telemetry, alongside quantitative Verification & Validation (`pycocotools` for `mAP50`/`mAP50-95` and `motmetrics` for `IDF1`/`IDSW`).
+
+<!-- Optional: uncomment once you save your pipeline schematic inside media/ -->
+<!--
+<p align="center">
+  <img src="media/pipeline_architecture.png" alt="VisionTrack 5-Stage Pipeline Architecture" width="85%">
+</p>
+-->
 
 ---
 
