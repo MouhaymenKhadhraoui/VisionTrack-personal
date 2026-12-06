@@ -62,19 +62,18 @@ The software architecture is organized into five sequential stages:
 
 ```mermaid
 flowchart LR
-    S1["Stage 1: Data Collection & Splits<br/>(src/aidd/io, src/aidd/data)<br/>WAV 192 kHz, Checksums,<br/>Synthetic Buffer, Block Splits (~2 h, D-014)"]
-    S2["Stage 2: Preprocessing & Features<br/>(src/aidd/features)<br/>0.8s Windows, Bandpass 3–25 kHz (D-009),<br/>Linear STFT dB, 3 s Context Median (D-022),<br/>2D Sobel"]
-    S3["Stage 3: Model & Training<br/>(src/aidd/models, src/aidd/train)<br/>Binary 2D CNN<br/>(whistle / no whistle),<br/>Focal Loss / Weighted BCE,<br/>YAML Multi-Seed Runner"]
-    S4["Stage 4: Evaluation & Robustness<br/>(src/aidd/eval)<br/>Binary metrics K1-K4, K6-K7,<br/>Adriatic Test (EXP-001, EXP-003)"]
-    S5["Stage 5: Deployment & Demo<br/>(main.py, src/aidd/inference, viz)<br/>Hysteresis Detector, 4-Panel Plot (inspect),<br/>CLI 'detect', ONNX/INT8"]
+    S1["Stage 1: Input Data<br/>(src/visiontrack/input, data)<br/>Underwater Images, Videos & Image Sequences<br/>Image Loader, Video Loader"]
+
+    S2["Stage 2: Preprocessing<br/>(src/visiontrack/preprocessing)<br/>Video Frame Extraction, 640 × 640 Resizing,<br/>Image Normalization, Optional Underwater Enhancement,<br/>Sequence-Aware Dataset Splitting"]
+
+    S3["Stage 3: Object Detection<br/>(src/visiontrack/detection)<br/>YOLOv10-s Model,<br/>Model Loader, Bounding Boxes,<br/>Species Class Labels & Confidence Scores"]
+
+    S4["Stage 4: Temporal Tracking<br/>(src/visiontrack/tracking)<br/>BoT-SORT Tracker,<br/>Kalman Filter Motion Prediction,<br/>Camera Motion Compensation (CMC ON),<br/>Neural ReID OFF, Persistent Track IDs"]
+
+    S5["Stage 5: Output & Quantitative Evaluation<br/>(src/visiontrack/output, src/visiontrack/evaluation)<br/>Annotated Images & Videos,<br/>Bounding Boxes, Species Labels & Track IDs,<br/>Detection Metrics, Tracking Metrics,<br/>FPS, Inference Latency & Memory Usage"]
 
     S1 --> S2 --> S3 --> S4 --> S5
 ```
-
-<!-- Optional: uncomment once you save your pipeline schematic inside media/ -->
-<!--p align="center">
-  <img src="media/pipeline_architecture.png" alt="VisionTrack 5-Stage Pipeline Architecture" width="100%">
-</p>
 
 ---
 
