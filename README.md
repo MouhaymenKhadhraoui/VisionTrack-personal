@@ -44,12 +44,12 @@ These are recommended guidelines for the proper creation and management of a Git
 ---
 
 ## 🧩 Project Overview <a name="project-overview"></a>
-**VisionTrack** is an end-to-end computer vision pipeline developed for the *Mechatronics Laboratory* course (A.A. 2026/2027) at **Università Politecnica delle Marche**. The system enables autonomous underwater vehicles (AUVs) and remotely operated vehicles (ROVs) to automatically detect, classify, and persistently track marine organisms—with a primary focus on **benthic seabed species**—across underwater imagery and real-time video streams.
+**VisionTrack** is an end-to-end computer vision pipeline developed for the *Mechatronics Laboratory* course (A.A. 2026/2027) at **Università Politecnica delle Marche**. The system enables autonomous underwater vehicles (AUVs) and remotely operated vehicles (ROVs) to automatically detect, classify, and persistently track marine organisms with a primary focus on **benthic seabed species** across underwater imagery and real-time video streams.
 
 ### Core Objectives
 * **Underwater Object Detection:** Accurately localize and classify **20 marine species** (including 12 benthic classes such as sea urchins, starfish, holothurians, scallops, crabs, and corals/anemones) under challenging underwater conditions such as color distortion, low contrast, turbidity, and occlusion.
 * **Persistent Multi-Object Tracking (MODT):** Maintain consistent object identities (`track_id`) and visualize movement trajectories across consecutive video frames without relying on computationally heavy neural re-identification (Re-ID) networks.
-* **Edge Deployment Feasibility:** Optimize accuracy, memory footprint, and inference latency for deployment on resource-constrained embedded hardware, using the **NVIDIA Jetson TX2** as the reference edge target.
+* **Edge Deployment Feasibility:** The system is designed to be lightweight enough for future deployment on an embedded **NVIDIA Jetson TX2** board.
 
 ### System Pipeline Architecture
 The software architecture is organized into five sequential stages:
@@ -60,12 +60,21 @@ The software architecture is organized into five sequential stages:
 4. **Tracking (`Deterministic BoT-SORT`):** Tracking-by-detection module combining Kalman filtering, Camera Motion Compensation (`CMC`), two-stage IoU association, and extended occlusion buffering (`with_reid: False`) to assign persistent IDs and log trajectory histories.
 5. **Output & Evaluation:** Renders annotated frames with bounding boxes, persistent IDs, trajectory trails, and real-time FPS/latency telemetry, alongside quantitative Verification & Validation (`pycocotools` for `mAP50`/`mAP50-95` and `motmetrics` for `IDF1`/`IDSW`).
 
+```mermaid
+flowchart LR
+    S1["Stage 1: Data Collection & Splits<br/>(src/aidd/io, src/aidd/data)<br/>WAV 192 kHz, Checksums,<br/>Synthetic Buffer, Block Splits (~2 h, D-014)"]
+    S2["Stage 2: Preprocessing & Features<br/>(src/aidd/features)<br/>0.8s Windows, Bandpass 3–25 kHz (D-009),<br/>Linear STFT dB, 3 s Context Median (D-022),<br/>2D Sobel"]
+    S3["Stage 3: Model & Training<br/>(src/aidd/models, src/aidd/train)<br/>Binary 2D CNN<br/>(whistle / no whistle),<br/>Focal Loss / Weighted BCE,<br/>YAML Multi-Seed Runner"]
+    S4["Stage 4: Evaluation & Robustness<br/>(src/aidd/eval)<br/>Binary metrics K1-K4, K6-K7,<br/>Adriatic Test (EXP-001, EXP-003)"]
+    S5["Stage 5: Deployment & Demo<br/>(main.py, src/aidd/inference, viz)<br/>Hysteresis Detector, 4-Panel Plot (inspect),<br/>CLI 'detect', ONNX/INT8"]
+
+    S1 --> S2 --> S3 --> S4 --> S5
+```
+
 <!-- Optional: uncomment once you save your pipeline schematic inside media/ -->
-<!--
-<p align="center">
-  <img src="media/pipeline_architecture.png" alt="VisionTrack 5-Stage Pipeline Architecture" width="85%">
+<!--p align="center">
+  <img src="media/pipeline_architecture.png" alt="VisionTrack 5-Stage Pipeline Architecture" width="100%">
 </p>
--->
 
 ---
 
