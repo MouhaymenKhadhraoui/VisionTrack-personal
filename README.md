@@ -62,11 +62,11 @@ The software architecture is organized into five sequential stages:
 
 ```mermaid
 flowchart LR
-    S1["Stage 1: Input Data<br/>(src/visiontrack/input, data)<br/>Underwater Images, Videos & Image Sequences<br/>Image Loader, Video Loader"]
+    S1["Stage 1: Input Data<br/>(src/visiontrack/input, data)<br/>Underwater Images, Videos & Image Sequences<br/>Image Loader,<br/>Video Loader"]
 
     S2["Stage 2: Preprocessing<br/>(src/visiontrack/preprocessing)<br/>Video Frame Extraction, 640 × 640 Resizing,<br/>Image Normalization, Optional Underwater Enhancement,<br/>Sequence-Aware Dataset Splitting"]
 
-    S3["Stage 3: Object Detection<br/>(src/visiontrack/detection)<br/>YOLOv10-s Model,<br/>Model Loader, Bounding Boxes,<br/>Species Class Labels & Confidence Scores"]
+    S3["Stage 3: Object Detection<br/>(src/visiontrack/detection)<br/>YOLOv10-s Model,<br/>Model Loader,<br/>Bounding Boxes,<br/>Species Class Labels & Confidence Scores"]
 
     S4["Stage 4: Temporal Tracking<br/>(src/visiontrack/tracking)<br/>BoT-SORT Tracker,<br/>Kalman Filter Motion Prediction,<br/>Camera Motion Compensation (CMC ON),<br/>Neural ReID OFF, Persistent Track IDs"]
 
