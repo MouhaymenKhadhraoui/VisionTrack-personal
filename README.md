@@ -132,11 +132,39 @@ visiontrack/
 
 ## 🖥️ Requirements <a name="requirements"></a>
 
-### Hardware <a name="hardware"></a>
-- Development machine with a CUDA-capable GPU. The free GPU environments used
-  during development are **Kaggle** and **Google Colab**.
-- Edge deployment reference board: **NVIDIA Jetson TX2** (assessment target for
-  future embedded deployment; the pipeline has not been deployed on it yet).
+<h3>1. Confirmed hardware requirements</h3>
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th align="left" width="35%">Component</th>
+      <th align="left" width="35%">Specification</th>
+      <th align="left" width="30%">Official Link</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Development environment</td>
+      <td>Google Colab</td>
+      <td><a href="https://colab.research.google.com/">Google Colab</a></td>
+    </tr>
+    <tr>
+      <td>GPU</td>
+      <td>NVIDIA T4</td>
+      <td><a href="https://www.nvidia.com/en-us/data-center/tesla-t4/">NVIDIA T4 Tensor Core GPU</a></td>
+    </tr>
+    <tr>
+      <td>GPU environment</td>
+      <td>Google Colab Free Tier</td>
+      <td><a href="https://research.google.com/colaboratory/faq.html">Google Colab FAQ</a></td>
+    </tr>
+    <tr>
+      <td>Edge deployment board</td>
+      <td>NVIDIA Jetson TX2</td>
+      <td><a href="https://developer.nvidia.com/embedded/jetson-tx2">NVIDIA Jetson TX2</a></td>
+    </tr>
+  </tbody>
+</table>
 
 ### Software <a name="software"></a>
 - **OS**: `placeholder` — the development OS version has not been recorded in the
