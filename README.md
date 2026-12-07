@@ -68,10 +68,11 @@ The software architecture is organized into five sequential stages:
 
 ```mermaid
 flowchart LR
-    S1["Fase 1: Acquisizione<br>dell'Input"] --> S2["Fase 2: Pre-elaborazione<br>e Cura dei Dati"]
-    S2 --> S3["Fase 3: Rilevamento<br>(YOLOv10s)"]
-    S3 --> S4["Fase 4: Tracciamento<br>(Deterministic BoT-SORT)"]
-    S4 --> S5["Fase 5: Output e<br>Valutazione Quantitativa"]
+    S1["Fase 1: Raccolta e suddivisione<br>dei dati"]
+    S2["Fase 2: Pre-elaborazione<br>e Cura dei Dati"]
+    S3["Fase 3: Rilevamento<br>(YOLOv10s)"]
+    S4["Fase 4: Tracciamento<br>(Deterministic BoT-SORT)"]
+    S5["Fase 5: Output e<br>Valutazione Quantitativa"]
 
     S1 --> S2 --> S3 --> S4 --> S5
 ```
