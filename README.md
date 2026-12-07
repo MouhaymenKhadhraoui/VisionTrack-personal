@@ -68,15 +68,10 @@ The software architecture is organized into five sequential stages:
 
 ```mermaid
 flowchart LR
-    S1["Stage 1: state-of-the-art analysis"]
-
-    S2["Stage 2: Data selection and Preprocessing"]
-
-    S3["Stage 3: object detection and recognition"]
-
-    S4["Stage 4: temporal tracking"]
-
-    S5["Stage 5: Output & Quantitative Evaluation"]
+    S1["Stage 1: Input<br>Acquisition"] --> S2["Stage 2: Preprocessing<br>& Data Curation"]
+    S2 --> S3["Stage 3: Detection<br>(YOLOv10s)"]
+    S3 --> S4["Stage 4: Tracking<br>(Deterministic BoT-SORT)"]
+    S4 --> S5["Stage 5: Output &<br>Quantitative Evaluation"]
 
     S1 --> S2 --> S3 --> S4 --> S5
 ```
