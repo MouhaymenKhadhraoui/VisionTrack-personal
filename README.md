@@ -131,50 +131,29 @@ visiontrack/
 ---
 
 ## 🖥️ Requirements <a name="requirements"></a>
+### Hardware <a name="hardware"></a>
 
-<h3>1. Confirmed hardware requirements</h3>
-
-<table width="100%">
-  <thead>
-    <tr>
-      <th align="left" width="35%">Component</th>
-      <th align="left" width="35%">Specification</th>
-      <th align="left" width="30%">Official Link</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Development environment</td>
-      <td>Google Colab</td>
-      <td><a href="https://colab.research.google.com/">Google Colab</a></td>
-    </tr>
-    <tr>
-      <td>GPU</td>
-      <td>NVIDIA T4</td>
-      <td><a href="https://www.nvidia.com/en-us/data-center/tesla-t4/">NVIDIA T4 Tensor Core GPU</a></td>
-    </tr>
-    <tr>
-      <td>GPU environment</td>
-      <td>Google Colab Free Tier</td>
-      <td><a href="https://research.google.com/colaboratory/faq.html">Google Colab FAQ</a></td>
-    </tr>
-    <tr>
-      <td>Edge deployment board</td>
-      <td>NVIDIA Jetson TX2</td>
-      <td><a href="https://developer.nvidia.com/embedded/jetson-tx2">NVIDIA Jetson TX2</a></td>
-    </tr>
-  </tbody>
-</table>
+- Development machine with a CUDA-capable GPU. The free GPU environments used
+  during development are **Kaggle** and **Google Colab**.
+- Edge deployment reference board: **NVIDIA Jetson TX2** (assessment target for
+  future embedded deployment; the pipeline has not been deployed on it yet).
 
 ### Software <a name="software"></a>
-- **OS**: `placeholder` — the development OS version has not been recorded in the
-  project documentation.
-- **Language**: Python 3 (`placeholder` — exact version not recorded).
-- **Main dependencies**: PyTorch, OpenCV, Ultralytics (YOLOv10-s), BoT-SORT
-  implementation, `pycocotools`, `motmetrics`, scikit-learn, Optuna
-  (`placeholder` — exact versions not recorded; see `requirements.txt`).
-- **Toolchain**: PyInstaller (executable build).
-
+- **Operating Systems**: Windows 10 (local environment) and [Ubuntu 24.04.4 LTS](https://releases.ubuntu.com/24.04/) (Google Colab)
+- **Programming Language**: [Python 3.13.18](https://www.python.org/downloads/)
+- **Development Tools**: [Visual Studio Code](https://code.visualstudio.com/) and [Google Colab](https://colab.research.google.com/)
+- **Dependency Management**: [pip](https://pip.pypa.io/)
+- **Core Frameworks & Libraries**:
+  * [PyTorch](https://pytorch.org/) (`torch == 2.14.1+cu130`) with [CUDA 13.0](https://developer.nvidia.com/cuda-toolkit) — deep learning framework and GPU acceleration
+  * [Ultralytics](https://docs.ultralytics.com/) (`ultralytics == 8.4.219`) — [YOLOv10-s](https://docs.ultralytics.com/models/yolov10/) object detection framework
+  * [BoxMOT](https://github.com/mikel-brostrom/boxmot) (`boxmot == 26.0.0`) — [BoT-SORT](https://github.com/NirAharon/BoT-SORT) multi-object tracking framework
+  * [OpenCV](https://opencv.org/) (`opencv-python == 5.1.0.95`) — image and video processing
+- **Evaluation & Data Processing:**
+  * [py-motmetrics](https://github.com/cheind/py-motmetrics) (`motmetrics`) — CLEAR MOT (`MOTA`, `IDSW`, `FP`, `FN`) and `IDF1` evaluation metrics
+  * [scikit-learn](https://scikit-learn.org/) (`scikit-learn`) — 3-fold sequence-level `GroupKFold` validation partitioning
+  * [NumPy](https://numpy.org/) & [pandas](https://pandas.pydata.org/) — array operations (with `np.asfarray` NumPy 2.x shim) and CSV result exports
+  * [KaggleHub](https://github.com/Kaggle/kagglehub) (`kagglehub`) — dataset retrieval for BrackishMOT RGB sequences ❓
+ 
 > **Placeholders.** Version pinning in `requirements.txt` is a `placeholder`. The
 > project documentation does not record the exact versions used, so they must be
 > fixed by the team before a reproducible release.
@@ -271,6 +250,15 @@ python visiontrack.py --help
 
 > **Placeholder.** The Gantt diagram is a required element of the README
 > (per the GitHub guidelines) and has not been added to this repository yet.
+
+```mermaid
+timeline
+    title P3AA_VisionTrack milestones (2026–2027)
+    12 Nov 2026 : M1 Concept Review
+    03 Dec 2026 : M1 Revisione intermedia Proof of Concept
+    17 Dec 2026 : M3 Final Delivery & TRL Assessment
+```
+
 
 ### Deliverables
 
