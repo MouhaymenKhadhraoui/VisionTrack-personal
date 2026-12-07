@@ -1,4 +1,5 @@
-# LabMACS Project Template
+# VisionTrack: Underwater Object Detection & Tracking
+
 <div style="display: flex; flex-wrap: wrap; gap: 10px;">
 
 ![version](https://img.shields.io/badge/version-1.0-blue.svg)
@@ -6,23 +7,26 @@
 ![IDE](https://img.shields.io/badge/-IDE-blue?style=flat)
 ![language](https://img.shields.io/badge/-language-blue?style=flat)
 
-These are recommended guidelines for the proper creation and management of a GitHub repository.
+</div>
 
 <p align="center">
     <a href="https://www.labmacs.university/">
-<img src="media/LabMACS.png" width=20% height=20%> </a>
+    <img src="media/LabMACS.png" width=20% height=20%> </a>
 </p>
 
-> *Disclaimer:*  
-> This is only a template. Feel free to modify, adapt, or extend it as needed to best fit the specific requirements of your project.    
-> You may also consider adding a logo for the group or project next to the LabMACS logo.
+> *Disclaimer:*
+> This repository follows the LabMACS GitHub guidelines and the Meccatronica
+> project template. It is a work in progress: the components listed as
+> **placeholder** in the tables below have not been implemented yet.
+
+Corso di Laboratorio di Meccatronica — Prof. D. Scaradozzi
+Academic year 2026/2027
 
 ---
 
-
 | Version | Date       | Description               |
 |---------|------------|---------------------------|
-| v1.0    | 2025-10-27 | First guidelines version  |
+| v1.0    | 07/12/2026 | First repository version  |
 
 ---
 
@@ -37,84 +41,253 @@ These are recommended guidelines for the proper creation and management of a Git
 5. [Usage](#usage)
    1. [Run the software](#run)
    2. [Execution Examples](#execution-examples)
-6. [Legal](#legal)
+6. [Project Management Data](#project-management-data)
+7. [Legal](#legal)
     1. [Credits](#credits)
     2. [License](#license)
 
 ---
 
 ## 🧩 Project Overview <a name="project-overview"></a>
-> Provide a short explanation of the project and its purpose.  
-> Include **schematics or diagrams** if useful to illustrate the architecture or logic.
+
+**VisionTrack: Underwater Object Detection & Tracking**
+
+*Project Supervisor*: Flavia Gioiello
+
+**Challenge.** How can marine robots automatically detect and recognise underwater
+objects in images and track them across video/image sequences?
+
+**Objective.** Develop a software pipeline for underwater object detection and
+temporal tracking using existing computer vision methods and annotated
+video/image datasets. The pipeline targets marine organisms, in particular
+benthic (seafloor) species.
+
+**Planned pipeline (5 phases).** The framework follows five stages: state-of-the-art
+analysis → data selection and preprocessing → object detection and recognition →
+temporal tracking → hyperparameter optimisation and performance evaluation.
+
+**First architecture proposal (candidate, not a final decision).** YOLO for
+detection, ByteTrack for tracking, assessed on an NVIDIA Jetson TX2 as an
+edge-feasibility reference. The models and trackers named in the project
+documentation are candidates to be selected on the basis of the state of the
+art.
+
+**Current status.** Detection has been validated on its own (YOLOv10-s, unit
+test, test set of RUOD_JODD_D4train) and tracking has been validated on its own
+(BoT-SORT, unit test, ground-truth boxes in input, BrackishMOT D4-train). The
+integrated detection + tracking pipeline has **not** been validated yet.
+
+> **Architecture diagram** — placeholder. A schematic of the pipeline is a
+> required deliverable and has not been added to this repository yet.
 
 ---
 
 ## 📁 Folder Structure <a name="folder-structure"></a>
 
-The project is organized into the following main directories:
+```
+visiontrack/
+├── README.md
+├── LICENSE
+├── .gitignore
+├── requirements.txt
+├── visiontrack.spec              # PyInstaller build specification
+├── visiontrack.py                # CLI entry point (executable at repository root)
+├── src/
+│   ├── detection/                # Object detection and recognition
+│   ├── tracking/                 # Temporal object tracking
+│   ├── preprocessing/            # Dataset selection and preprocessing
+│   └── evaluation/               # Metrics, KPI checks and test protocols
+├── documents/
+│   ├── manuals/
+│   │   ├── user_manual.md
+│   │   ├── operator_manual.md
+│   │   └── developer_manual.md
+│   ├── state_of_the_art.md       # State-of-the-art report
+│   ├── test_protocol.md          # Test cases (TC), test procedures (TP), KPI
+│   ├── project_timeline.md       # Development timeline, failed attempts
+│   ├── kpi_and_results.md        # KPI thresholds and measured results
+│   ├── data_analysis/            # Dataset and signal analysis results
+│   └── references/               # Useful papers, including those not used
+└── media/                        # Images, schematics and demo material
+```
 
--> **`src`**:  
-  Contains the core software.
+-> **`src`**:
+  Contains the core software, grouped by pipeline stage.
 
--> **`documents`**:  
-  Includes documentation related to the project, such as manuals, datasheets, the state of the art and reports. Detailed guidelines for managing the GitHub repository and creating manuals and the state of the art can be found here.
-  
--> **`media`**:  
-  Contains images, schematics, and support files relevant to the project.
+-> **`documents`**:
+  Includes documentation related to the project: manuals, state of the art,
+  test protocol, KPI, timeline and analysis results.
 
--> **`old`**:  
-  Contains earlier versions of the software.
+-> **`media`**:
+  Contains images, schematics, demo videos and support files relevant to the
+  project.
+
+> **Note.** Every `.py` file under `src/` is a **placeholder**: the file exists so
+> that the folder structure matches the project pipeline, but it contains no
+> implementation. The real source files, their names and their contents are not
+> yet finalised.
 
 ---
 
 ## 🖥️ Requirements <a name="requirements"></a>
-> List all required components **with versions** and **official links** to download them.
 
 ### Hardware <a name="hardware"></a>
-- Microcontrollers: `e.g., M5CoreS3, ...`
-- Sensors/Actuators: `e.g., Witmotion WTGAHRS2, depth sensor, BLDC motor, ...`
+- Development machine with a CUDA-capable GPU. The free GPU environments used
+  during development are **Kaggle** and **Google Colab**.
+- Edge deployment reference board: **NVIDIA Jetson TX2** (assessment target for
+  future embedded deployment; the pipeline has not been deployed on it yet).
 
 ### Software <a name="software"></a>
-- OS: `e.g. Ubuntu 22.04, Windows 10, ...`
-- Languages: ` e.g. Python 3.11`, `C++20`, ...
-- Main dependencies and versions: `numpy 1.26.4`, `opencv 4.9.0`, ...
-- Toolchain/IDE: `CMake 3.28`, `PlatformIO 6.1.16`, `VS Code 1.105, ...`
+- **OS**: `placeholder` — the development OS version has not been recorded in the
+  project documentation.
+- **Language**: Python 3 (`placeholder` — exact version not recorded).
+- **Main dependencies**: PyTorch, OpenCV, Ultralytics (YOLOv10-s), BoT-SORT
+  implementation, `pycocotools`, `motmetrics`, scikit-learn, Optuna
+  (`placeholder` — exact versions not recorded; see `requirements.txt`).
+- **Toolchain**: PyInstaller (executable build).
 
+> **Placeholders.** Version pinning in `requirements.txt` is a `placeholder`. The
+> project documentation does not record the exact versions used, so they must be
+> fixed by the team before a reproducible release.
 
 ---
 
 ## ⚙️ Pre-Run Configuration <a name="pre-run-configuration"></a>
-> Clear, step-by-step instructions to **install and compile** the software.
-> For detailed installation instructions, refer to the **User Manual**.
+
+> Clear, step-by-step instructions to install the software.
+> For detailed installation instructions, refer to the
+> [User Manual](documents/manuals/user_manual.md).
 
 ### Environment Setup <a name="setup"></a>
+
 ```bash
-# Example (Python)
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+
+### Datasets and model weights
+
+Downloading and configuring the datasets (RUOD-R, JODD, BrackishMOT, DeepSea MOT)
+and the trained model weights (`best.pt`) is **not yet documented** in this
+repository. Configuration file paths are placeholders.
+
+### Building the executable
+
+`visiontrack.spec` is the PyInstaller build specification. The build is launched as:
+
+```bash
+pyinstaller visiontrack.spec
+```
+
+> **Status.** The build specification and these instructions are provided, but the
+> executable has **not** been built or tested by the team. No pre-built binary is
+> committed to this repository.
+
 ---
 
 ## ▶️ Usage <a name="usage"></a>
 
 ### Run the software <a name="run"></a>
-> Clear, step-by-step instructions to **launch** the software.
-> The executable should be located in the repository root (not inside any folder)
+
+The entry point is `visiontrack.py`, located at the repository root.
+
+```bash
+python visiontrack.py --help
+```
+
+> **Status.** The CLI entry point is a `placeholder`: its argument parser and its
+> pipeline stages are **not implemented**. Running it currently reports that the
+> pipeline is not implemented.
 
 ### Execution Examples <a name="execution-examples"></a>
-> Provide some practical use cases and expected output examples
 
-## 👥  Legal <a name="legal"></a>
+> **Placeholder.** Execution examples, screenshots and expected outputs are not yet
+> available. The project presentation reports the following measured results, which
+> will be reproduced as execution examples once the pipeline is integrated:
+
+**Detector unit test (EXP-001, `best.pt`, test set: 6,885 images, 20 classes, pycocotools, weighted mean)**
+
+| Metric | Result | Threshold | Outcome |
+| --- | --- | --- | --- |
+| mAP50 (RNF01) | 67.1% | ≥ 60% | Passed |
+| mAP50 (KPI1.1) | 67.1% | ≥ 75% | Not reached (−7.9 points) |
+| mAP50-95 (KPI1.2) | 45.7% | ≥ 46% | Not reached (−0.3 points) |
+
+**Detector, weighted vs standard mean**
+
+|  | Weighted | Standard |
+| --- | --- | --- |
+| mAP50 | 67.1% | 57.7% |
+| mAP50-95 | 45.7% | 41.1% |
+
+**mAP50 by dataset of origin**
+
+| RUOD | JODD | BrackishMOT |
+| --- | --- | --- |
+| 72.6% | 58.5% | 41.8% |
+
+**Fine-tuning experiment comparison (mAP50-95, shared validation set, pycocotools)**
+
+|  | RUOD-R (882) | JODD (847) | BrackishMOT (179) | Total (1908) |
+| --- | --- | --- | --- | --- |
+| EXP-001 | 0.483 | 0.412 | 0.240 | 0.385 |
+| EXP-002 | 0.485 | 0.435 | 0.082 | 0.394 |
+
+---
+
+## 📊 Project Management Data <a name="project-management-data"></a>
+
+### Gantt
+
+> **Placeholder.** The Gantt diagram is a required element of the README
+> (per the GitHub guidelines) and has not been added to this repository yet.
+
+### Deliverables
+
+| ID | Deliverable | Expected content | Deadline | WP | Status |
+| --- | --- | --- | --- | --- | --- |
+| D1 | Project planning | Use-case scenario, Gantt diagram, functional and non-functional requirements, KPI with thresholds, test cases and test procedures | 12/11/2026 | WP2 | Completed |
+| D2 | State-of-the-art draft and architecture | State-of-the-art draft comparing detectors and trackers, justified choice against constraints, pipeline schematic | 23/11/2026 | WP3 | Completed |
+| D3 | Dataset & preprocessing package | Selected, preprocessed datasets split into train/val/test, scripts used | 24/11/2026 | WP4 | Completed |
+| D4 | Proof of concept detection & tracking | Software with a base detector and integrated tracker (persistent IDs), working on test data | 07/12/2026 | WP5 | In progress |
+| D5 | Evaluation and test report | Report with test protocol, detection and tracking metrics compared against KPI, error analysis, optimisations, regression tests and reproducibility | 12/12/2026 | WP6 | In progress |
+| D6 | Software and demonstration | Final software version and demonstration of its operation | 17/12/2026 | WP7 | Not started |
+| D7 | GitHub delivery | Versioned repository with code, state of the art and user manual (installation and use) | 17/12/2026 | WP7 | In progress |
+
+### KPI and test case documentation
+
+See [`documents/kpi_and_results.md`](documents/kpi_and_results.md) for the KPI
+thresholds and
+[`documents/test_protocol.md`](documents/test_protocol.md) for the test cases
+(TC) and test procedures (TP) as executed and evaluated.
+
+---
+
+## 👥 Legal <a name="legal"></a>
+
 ### Credits <a name="credits"></a>
+
 If you have any suggestions or comments related to this GitHub project, please contact:
 
 *LabMACS, DII, Università Politecnica delle Marche, Via Brecce Bianche, 12, Ancona, 60131, Italy* - [https://www.labmacs.university/](https://www.labmacs.university/)
 
 * **Project Leader**: [David Scaradozzi](mailto:d.scaradozzi@staff.univpm.it)
+* **Project Supervisor**: Flavia Gioiello
 * **Project Developer**: [Flavia Gioiello](mailto:f.gioiello@pm.univpm.it)
 
+### Team
+
+| Role | Member |
+| --- | --- |
+| Project Manager | Davide Catrinoiu (S1132328) |
+| Computer Vision & AI Engineer | Giulia Santanocito (S1129613), Mouhaimene Khadhraoui |
+| Software Integration Engineer | Robert Laurentiu Mincu (S1134525), Abdelmouhaimene Khadhraoui (S1133005) |
+| Data Analyst | Davide Catrinoiu, Robert Laurentiu Mincu |
+| Validation Engineer | Davide Catrinoiu, Giulia Santanocito, Abdelmouhaimene Khadhraoui, Robert Laurentiu Mincu |
+
 ### License <a name="license"></a>
+
 [![CC BY-NC-SA 4.0][cc-by-nc-sa-shield]][cc-by-nc-sa]
 
 This work is licensed under a
@@ -126,4 +299,4 @@ This work is licensed under a
 [cc-by-nc-sa-image]: https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png
 [cc-by-nc-sa-shield]: https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg
 
-The “Meccatronica template” is free available.
+The "Meccatronica template" is free available.
