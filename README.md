@@ -44,36 +44,8 @@ These are recommended guidelines for the proper creation and management of a Git
 ---
 
 ## 🧩 Project Overview <a name="project-overview"></a>
-**VisionTrack** is an end-to-end computer vision pipeline developed for the *Mechatronics Laboratory* course (A.A. 2026/2027) at **Università Politecnica delle Marche**. The system enables autonomous underwater vehicles (AUVs) and remotely operated vehicles (ROVs) to automatically detect, classify, and persistently track marine organisms with a primary focus on **benthic seabed species** across underwater imagery and real-time video streams.
-
-### Core Objectives
-* **Underwater Object Detection:** Accurately localize and classify **20 marine species** (including 12 benthic classes such as sea urchins, starfish, holothurians, scallops, crabs, and corals/anemones) under challenging underwater conditions such as color distortion, low contrast, turbidity, and occlusion.
-* **Persistent Multi-Object Tracking (MODT):** Maintain consistent object identities (`track_id`) and visualize movement trajectories across consecutive video frames without relying on computationally heavy neural re-identification (Re-ID) networks.
-* **Edge Deployment Feasibility:** The system is designed to be lightweight enough for future deployment on an embedded **NVIDIA Jetson TX2** board.
-
-### System Pipeline Architecture
-The software architecture is organized into five sequential stages:
-
-1. **Input Acquisition:** Ingests single underwater frames or continuous video/image sequences from ROV/AUV cameras.
-2. **Preprocessing & Data Curation:** Performs frame extraction, perceptual-hash (`pHash`) deduplication, sequence-level splitting (preventing data leakage), and domain-specific underwater data augmentation across a unified **23,283-image dataset** (**186,054 bounding boxes**) combining **RUOD-R**, **JODD**, **BrackishMOT**, and **DeepSea MOT**.
-3. **Detection (`YOLOv10s`):** Lightweight NMS-free single-stage detector fine-tuned on underwater imagery to output bounding boxes, species class labels, and confidence scores.
-4. **Tracking (`Deterministic BoT-SORT`):** Tracking-by-detection module combining Kalman filtering, Camera Motion Compensation (`CMC`), two-stage IoU association, and extended occlusion buffering (`with_reid: False`) to assign persistent IDs and log trajectory histories.
-5. **Output & Evaluation:** Renders annotated frames with bounding boxes, persistent IDs, trajectory trails, and real-time FPS/latency telemetry, alongside quantitative Verification & Validation (`pycocotools` for `mAP50`/`mAP50-95` and `motmetrics` for `IDF1`/`IDSW`).
-
-```mermaid
-flowchart LR
-    S1["Stage 1: Input Data<br/>(src/visiontrack/input, data)<br/>Underwater Images, Videos & Image Sequences<br/>Image Loader,<br/>Video Loader"]
-
-    S2["Stage 2: Preprocessing<br/>(src/visiontrack/preprocessing)<br/>Video Frame Extraction, 640 × 640 Resizing,<br/>Image Normalization, Optional Underwater Enhancement,<br/>Sequence-Aware Dataset Splitting"]
-
-    S3["Stage 3: Object Detection<br/>(src/visiontrack/detection)<br/>YOLOv10-s Model,<br/>Model Loader,<br/>Bounding Boxes,<br/>Species Class Labels & Confidence Scores"]
-
-    S4["Stage 4: Temporal Tracking<br/>(src/visiontrack/tracking)<br/>BoT-SORT Tracker,<br/>Kalman Filter Motion Prediction,<br/>Camera Motion Compensation (CMC ON),<br/>Neural ReID OFF, Persistent Track IDs"]
-
-    S5["Stage 5: Output & Quantitative Evaluation<br/>(src/visiontrack/output, src/visiontrack/evaluation)<br/>Annotated Images & Videos,<br/>Bounding Boxes, Species Labels & Track IDs,<br/>Detection Metrics, Tracking Metrics,<br/>FPS, Inference Latency & Memory Usage"]
-
-    S1 --> S2 --> S3 --> S4 --> S5
-```
+> Provide a short explanation of the project and its purpose.  
+> Include **schematics or diagrams** if useful to illustrate the architecture or logic.
 
 ---
 
