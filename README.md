@@ -254,10 +254,9 @@ python visiontrack.py --help
 ```mermaid
 timeline
     title P3AA_VisionTrack milestones (2026–2027)
-    12 Nov 2026 : M1
-Concept Review
-    03 Dec 2026 : M2 <br/> Revisione intermedia Proof of Concept
-    17 Dec 2026 : M3 <br/> Final Delivery & TRL Assessment
+    12 Nov 2026 : M1<br>Concept Review
+    03 Dec 2026 : M2<br>Revisione intermedia Proof of Concept
+    17 Dec 2026 : M3<br>Final Delivery & TRL Assessment
 ```
 
 
